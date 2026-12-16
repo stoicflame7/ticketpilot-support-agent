@@ -1,30 +1,54 @@
-# TicketPilot: Week 1, My First Tool-Calling LLM Call
+# TicketPilot: Support Ticket Triage Agent
 
-A small Python script where a language model decides to call a function I wrote, instead of only replying with text. This is the core mechanic of every AI agent, and it is the base for TicketPilot, a support ticket triage agent.
+An AI agent that reads a support ticket, classifies it, looks up real order data with tools, checks refund eligibility, and drafts a short reply. The agent decides for itself which tools to call and in what order.
 
-## What is a tool call?
+- **Week 1:** a first tool-calling LLM call (`lookup_order_status`). See the `week-1` tag.
+- **Week 2 (this version):** a multi-tool triage agent with a multi-round loop and a safety cap.
 
-A language model can only produce text. A **tool call** lets it ask *my code* to do something real, such as looking up data, and then use the result in its answer.
-
-1. I describe a function to the model with a **tool schema**: a name, a description and its parameters. The model never sees the Python code, only this description.
-2. I send the user's question together with the schema.
-3. If the question needs the tool, the model replies with a **tool call** (the tool name and its arguments, for example `order_id = "A123"`) instead of an answer.
-4. My code runs the real function with those arguments.
-5. I send the function's result back to the model as a **tool response**.
-6. The model writes the final natural-language answer from that result.
+## How it works
 
 ```
-question -> model -> tool call -> my Python function -> tool result -> model -> final answer
+ticket -> model -> tool calls -> my Python functions -> tool results -> model -> (more tool calls?) -> category + drafted reply
 ```
 
-## What is in this repo
+1. The ticket (subject, body, customer email, order ID) goes to the model with a **system prompt** that defines its job, its tools and its boundaries.
+2. The model answers with tool calls instead of text. I run them and send back the results.
+3. This repeats in a loop until the model returns a normal message, which holds a category and a reply.
+4. A **safety cap** (`MAX_ROUNDS`, default 5) stops the loop if the agent keeps asking for tools, and logs a warning.
+5. Every tool call and result is printed to the console, which makes the agent easy to debug.
 
-| File | Purpose |
+## The three tools
+
+| Tool | What it does |
 |---|---|
-| `tools.py` | `lookup_order_status(order_id)`, backed by 6 fake orders |
-| `agent.py` | The tool schema and the loop that runs tool calls and returns the final answer |
-| `.env.example` | The environment variables needed (the real `.env` is never committed) |
-| `requirements.txt` | Python dependencies |
+| `lookup_order_status(order_id)` | Returns status, carrier, ETA and items for an order, or "not found" |
+| `classify_ticket_category(text)` | Keyword rules that return `billing`, `shipping`, `bug` or `other` |
+| `check_refund_eligibility(order_id)` | Applies a 7-day refund window after delivery, and rules for cancelled, returned, processing and in-transit orders |
+
+The data is fake: 6 orders in `tools.py` and 13 sample tickets in `tickets.json`.
+
+## Results on the sample set
+
+Run `python run_batch.py` (the output is saved to `triage_results.json`).
+
+| | |
+|---|---|
+| Tickets triaged | 13 of 13 |
+| Tickets that used 2 or more different tools | 8 |
+| Tickets that hit the safety cap | 0 |
+| Categories | shipping 2, billing 5, bug 3, other 3 |
+
+## A wrong behavior I found and fixed
+
+My deliberately confusing ticket (`T-013`) named four orders in the message text (A123, A124, B200, C300), but the agent replied that no order ID was provided and called no lookup tool. It was only reading the `Order ID` field.
+
+Other tickets (`T-004`, `T-005`) had replies that invented actions the agent cannot take, such as "our technical team has been notified" and "we have noted your request to cancel".
+
+I changed the system prompt in two ways:
+- Look up **every** order ID found anywhere in the ticket.
+- The agent cannot cancel orders, issue refunds or contact other teams, and must never claim it did.
+
+After the change, `T-013` looks up all four orders and checks their refund eligibility, and the invented claims are gone. `T-005` now says plainly that it cannot cancel orders itself.
 
 ## Run it
 
@@ -33,30 +57,16 @@ python3 -m venv .venv
 source .venv/bin/activate        # on Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env             # then put your own Gemini API key in .env
-python agent.py
+python run_batch.py              # all sample tickets
+python agent.py T-002            # one ticket
+MAX_ROUNDS=1 python agent.py T-013   # shows the safety cap stopping the loop
 ```
 
-Or ask your own question: `python agent.py "Is order B201 delivered?"`
+## Files
 
-## Example output
-
-```
-QUESTION: What's the status of order A123?
-MODEL ASKED FOR: [('lookup_order_status', {'order_id': 'A123'})]
-TOOL RESULT: {'found': True, 'order_id': 'A123', 'status': 'shipped', 'carrier': 'BlueDart', 'eta': '2026-12-20', 'items': ['Wireless mouse']}
-ANSWER: Order A123 (containing a Wireless mouse) has been shipped via BlueDart and is expected to arrive by December 20, 2026.
-
-QUESTION: Where is my order ZZZ999?
-MODEL ASKED FOR: [('lookup_order_status', {'order_id': 'ZZZ999'})]
-TOOL RESULT: {'found': False, 'error': 'No order found with ID ZZZ999'}
-ANSWER: I couldn't find an order with the ID "ZZZ999". Could you please double-check the order number and try again?
-```
-
-The tool-call step appears before the final answer, and for an unknown order the model reports honestly that nothing was found instead of guessing.
-
-## Notes
-
-- The API key lives only in `.env`, which is git-ignored.
-- Automatic function calling is turned off on purpose, so the code shows each step of the loop.
-- The loop stops after 5 rounds, so a model that keeps asking for tools cannot run forever.
-- Built with the Google Gemini API (`google-genai`).
+| File | Purpose |
+|---|---|
+| `agent.py` | System prompt, tool schemas, the multi-round loop and the safety cap |
+| `tools.py` | The three tools and the fake order data |
+| `tickets.json` | 13 sample support tickets |
+| `run_batch.py` | Runs the agent on every ticket and

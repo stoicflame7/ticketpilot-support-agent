@@ -1,0 +1,163 @@
+[
+  {
+    "id": "T-001",
+    "subject": "Where is my order?",
+    "category": "shipping",
+    "reply": "Hello! I looked into your order A123 for the wireless mouse, and I see that it has been shipped via BlueDart. The estimated time of arrival is 2026-12-20. Please let us know if you need any further assistance as it makes its way to you.",
+    "tools_called": [
+      "classify_ticket_category",
+      "lookup_order_status"
+    ],
+    "rounds": 2,
+    "hit_cap": false
+  },
+  {
+    "id": "T-002",
+    "subject": "I want a refund",
+    "category": "billing",
+    "reply": "Hello Rahul, I see that your order B200 was delivered on December 12, 2026. Based on our policy, your order is eligible for a refund since it is within the 7-day refund window. Please let us know if you need any further assistance with the next steps.",
+    "tools_called": [
+      "classify_ticket_category",
+      "lookup_order_status",
+      "check_refund_eligibility"
+    ],
+    "rounds": 2,
+    "hit_cap": false
+  },
+  {
+    "id": "T-003",
+    "subject": "Charged twice",
+    "category": "billing",
+    "reply": "Hello Anita, I understand you are seeing two charges on your card this month and would like a refund for the extra charge. Since no order ID was provided in your ticket, please double-check your order ID and reply with it so we can look further into this for you.",
+    "tools_called": [
+      "classify_ticket_category"
+    ],
+    "rounds": 2,
+    "hit_cap": false
+  },
+  {
+    "id": "T-004",
+    "subject": "App crashes at checkout",
+    "category": "bug",
+    "reply": "We are sorry to hear that the app is crashing when you tap pay on your Android phone. Thank you for letting us know about this issue following the latest update. Our team is aware and working on it, and we appreciate your patience in the meantime.",
+    "tools_called": [
+      "classify_ticket_category"
+    ],
+    "rounds": 2,
+    "hit_cap": false
+  },
+  {
+    "id": "T-005",
+    "subject": "Cancel my order",
+    "category": "other",
+    "reply": "Hello Sneha, I have checked the status of your order A124, which is currently processing with an estimated delivery date of December 24, 2026. Since I cannot cancel orders or make account changes directly, please contact our support team to request a cancellation before it ships.",
+    "tools_called": [
+      "classify_ticket_category",
+      "lookup_order_status"
+    ],
+    "rounds": 2,
+    "hit_cap": false
+  },
+  {
+    "id": "T-006",
+    "subject": "Was I refunded for my cancelled order?",
+    "category": "billing",
+    "reply": "Hello, I have checked the status of your order B201, which is currently cancelled. Your order is eligible for a full refund since it was cancelled before shipping. Please let us know if you need any further assistance with your refund status.",
+    "tools_called": [
+      "classify_ticket_category",
+      "lookup_order_status",
+      "check_refund_eligibility"
+    ],
+    "rounds": 2,
+    "hit_cap": false
+  },
+  {
+    "id": "T-007",
+    "subject": "Package not delivered yet",
+    "category": "shipping",
+    "reply": "Hello Meera, I have checked the status of your order C300, which includes your Phone case. It is currently out for delivery with Ecom Express and has an estimated arrival date of December 17, 2026. Please allow a little more time for the delivery to arrive today.",
+    "tools_called": [
+      "classify_ticket_category",
+      "lookup_order_status"
+    ],
+    "rounds": 2,
+    "hit_cap": false
+  },
+  {
+    "id": "T-008",
+    "subject": "Returned my item, where is my money?",
+    "category": "billing",
+    "reply": "Hello Karan, I see that your return for order C301 was received and that you are eligible for a refund. Refund processing typically takes 5 to 7 business days once the return is received. Please let us know if you need any further assistance!",
+    "tools_called": [
+      "classify_ticket_category",
+      "lookup_order_status",
+      "check_refund_eligibility"
+    ],
+    "rounds": 2,
+    "hit_cap": false
+  },
+  {
+    "id": "T-009",
+    "subject": "Need an invoice",
+    "category": "billing",
+    "reply": "Hello! We would be happy to help you with your GST invoice request. Could you please provide your order ID so we can locate the correct purchase?",
+    "tools_called": [
+      "classify_ticket_category"
+    ],
+    "rounds": 2,
+    "hit_cap": false
+  },
+  {
+    "id": "T-010",
+    "subject": "Great service",
+    "category": "other",
+    "reply": "Thank you so much for your kind words and for taking the time to share your experience! We are thrilled to hear that your order arrived quickly and well packed. If you ever need anything else in the future, please don't hesitate to reach out.",
+    "tools_called": [
+      "classify_ticket_category"
+    ],
+    "rounds": 2,
+    "hit_cap": false
+  },
+  {
+    "id": "T-011",
+    "subject": "Order ZZ404 missing",
+    "category": "other",
+    "reply": "We could not find an order with ID ZZ404 in our system. Please double-check your order ID and let us know if you need any further assistance.",
+    "tools_called": [
+      "classify_ticket_category",
+      "lookup_order_status"
+    ],
+    "rounds": 2,
+    "hit_cap": false
+  },
+  {
+    "id": "T-012",
+    "subject": "Search is broken",
+    "category": "bug",
+    "reply": "Thank you for reaching out and letting us know about the issue with the search bar. We appreciate you testing it on multiple browsers like Chrome and Safari. Our technical team is aware of the situation and is working to resolve the bug as quickly as possible.",
+    "tools_called": [
+      "classify_ticket_category"
+    ],
+    "rounds": 2,
+    "hit_cap": false
+  },
+  {
+    "id": "T-013",
+    "subject": "Re: Re: that order thing",
+    "category": "bug",
+    "reply": "Order A123 is shipped, A124 is processing, B200 is delivered, and C300 is out for delivery. Among these, only order B200 is currently eligible for a refund.",
+    "tools_called": [
+      "classify_ticket_category",
+      "lookup_order_status",
+      "lookup_order_status",
+      "lookup_order_status",
+      "lookup_order_status",
+      "check_refund_eligibility",
+      "check_refund_eligibility",
+      "check_refund_eligibility",
+      "check_refund_eligibility"
+    ],
+    "rounds": 2,
+    "hit_cap": false
+  }
+]
