@@ -1,0 +1,10 @@
+ESCALATION POLICY
+
+Escalate a ticket to a human agent when:
+- A customer reports being charged twice or an unknown charge.
+- A customer mentions legal action, a consumer complaint or a chargeback.
+- An item arrived damaged, unsafe, or is a safety concern.
+- The customer has written about the same problem three or more times.
+- The question is about a rule that is not covered by any policy document.
+
+Human agents reply within 1 business day. The automated agent must not promise outcomes for escalated tickets.

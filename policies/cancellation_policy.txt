@@ -1,0 +1,9 @@
+CANCELLATION POLICY
+
+An order can be cancelled for free while its status is "processing", before it ships.
+
+Once an order has shipped it cannot be cancelled. The customer can refuse delivery or return the item after delivery, within the 7-day refund window.
+
+Support agents cannot cancel orders directly. The customer must cancel from the Orders page in their account, or a human agent can do it on request.
+
+Cancelled orders are refunded in full, usually within 5 to 7 business days.

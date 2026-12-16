@@ -3,7 +3,8 @@
     "id": "T-001",
     "subject": "Where is my order?",
     "category": "shipping",
-    "reply": "Hello! I looked into your order A123 for the wireless mouse, and I see that it has been shipped via BlueDart. The estimated time of arrival is 2026-12-20. Please let us know if you need any further assistance as it makes its way to you.",
+    "reply": "Hello Priya, I checked your order A123 for the wireless mouse, and it has been shipped via BlueDart with an estimated arrival date of December 20, 2026. Please let us know if you need any further assistance once it arrives!",
+    "sources": [],
     "tools_called": [
       "classify_ticket_category",
       "lookup_order_status"
@@ -15,11 +16,15 @@
     "id": "T-002",
     "subject": "I want a refund",
     "category": "billing",
-    "reply": "Hello Rahul, I see that your order B200 was delivered on December 12, 2026. Based on our policy, your order is eligible for a refund since it is within the 7-day refund window. Please let us know if you need any further assistance with the next steps.",
+    "reply": "Hello Rahul, I see that your laptop stand (Order B200) was delivered 4 days ago. Since your order is within the 7-day refund window, you are eligible for a refund. You can request a refund through your account or by following our return process.",
+    "sources": [
+      "refund_policy.txt#1"
+    ],
     "tools_called": [
       "classify_ticket_category",
       "lookup_order_status",
-      "check_refund_eligibility"
+      "check_refund_eligibility",
+      "search_policy_docs"
     ],
     "rounds": 2,
     "hit_cap": false
@@ -28,7 +33,8 @@
     "id": "T-003",
     "subject": "Charged twice",
     "category": "billing",
-    "reply": "Hello Anita, I understand you are seeing two charges on your card this month and would like a refund for the extra charge. Since no order ID was provided in your ticket, please double-check your order ID and reply with it so we can look further into this for you.",
+    "reply": "Hello Anita, I see that you mentioned a duplicate charge on your account, but since no order ID was provided, I cannot look up the details. Could you please reply with your order ID or transaction reference so we can investigate further?",
+    "sources": [],
     "tools_called": [
       "classify_ticket_category"
     ],
@@ -39,7 +45,8 @@
     "id": "T-004",
     "subject": "App crashes at checkout",
     "category": "bug",
-    "reply": "We are sorry to hear that the app is crashing when you tap pay on your Android phone. Thank you for letting us know about this issue following the latest update. Our team is aware and working on it, and we appreciate your patience in the meantime.",
+    "reply": "We are sorry to hear that the app is crashing when you tap Pay on your Android device after the recent update. Our technical team is investigating this issue to get it resolved as quickly as possible. In the meantime, you may want to try restarting your phone or reinstalling the app to see if that helps.",
+    "sources": [],
     "tools_called": [
       "classify_ticket_category"
     ],
@@ -50,10 +57,15 @@
     "id": "T-005",
     "subject": "Cancel my order",
     "category": "other",
-    "reply": "Hello Sneha, I have checked the status of your order A124, which is currently processing with an estimated delivery date of December 24, 2026. Since I cannot cancel orders or make account changes directly, please contact our support team to request a cancellation before it ships.",
+    "reply": "Hello! Your order A124 is currently processing and has not shipped yet. You can cancel your order directly from the Orders page in your account before it ships. Please let us know if you need any further assistance!",
+    "sources": [
+      "cancellation_policy.txt#1",
+      "cancellation_policy.txt#2"
+    ],
     "tools_called": [
       "classify_ticket_category",
-      "lookup_order_status"
+      "lookup_order_status",
+      "search_policy_docs"
     ],
     "rounds": 2,
     "hit_cap": false
@@ -62,11 +74,15 @@
     "id": "T-006",
     "subject": "Was I refunded for my cancelled order?",
     "category": "billing",
-    "reply": "Hello, I have checked the status of your order B201, which is currently cancelled. Your order is eligible for a full refund since it was cancelled before shipping. Please let us know if you need any further assistance with your refund status.",
+    "reply": "Hello Arjun, I see that your order B201 for the mechanical keyboard is currently cancelled and eligible for a full refund. Cancelled orders are refunded in full, usually within 5 to 7 business days. Please feel free to reach out if you have any further questions.",
+    "sources": [
+      "cancellation_policy.txt#2"
+    ],
     "tools_called": [
       "classify_ticket_category",
       "lookup_order_status",
-      "check_refund_eligibility"
+      "check_refund_eligibility",
+      "search_policy_docs"
     ],
     "rounds": 2,
     "hit_cap": false
@@ -75,7 +91,8 @@
     "id": "T-007",
     "subject": "Package not delivered yet",
     "category": "shipping",
-    "reply": "Hello Meera, I have checked the status of your order C300, which includes your Phone case. It is currently out for delivery with Ecom Express and has an estimated arrival date of December 17, 2026. Please allow a little more time for the delivery to arrive today.",
+    "reply": "Hello Meera, I see your order C300 for a phone case is currently out for delivery with Ecom Express and has an estimated arrival date of December 17, 2026. Please allow a little more time for the delivery driver to arrive today. If your package does not arrive, please let us know.",
+    "sources": [],
     "tools_called": [
       "classify_ticket_category",
       "lookup_order_status"
@@ -87,11 +104,15 @@
     "id": "T-008",
     "subject": "Returned my item, where is my money?",
     "category": "billing",
-    "reply": "Hello Karan, I see that your return for order C301 was received and that you are eligible for a refund. Refund processing typically takes 5 to 7 business days once the return is received. Please let us know if you need any further assistance!",
+    "reply": "We show that your order C301 has been returned and is eligible for a refund. Refunds are processed within 5 to 7 business days after we receive a returned item. If you have any further questions, please let us know.",
+    "sources": [
+      "refund_policy.txt#2"
+    ],
     "tools_called": [
       "classify_ticket_category",
       "lookup_order_status",
-      "check_refund_eligibility"
+      "check_refund_eligibility",
+      "search_policy_docs"
     ],
     "rounds": 2,
     "hit_cap": false
@@ -100,7 +121,8 @@
     "id": "T-009",
     "subject": "Need an invoice",
     "category": "billing",
-    "reply": "Hello! We would be happy to help you with your GST invoice request. Could you please provide your order ID so we can locate the correct purchase?",
+    "reply": "Hello Divya, I would be happy to help you obtain a GST invoice for your purchase. Could you please provide your order ID so we can locate the correct transaction? Once you share the order ID, we can assist you further with your company records.",
+    "sources": [],
     "tools_called": [
       "classify_ticket_category"
     ],
@@ -111,7 +133,8 @@
     "id": "T-010",
     "subject": "Great service",
     "category": "other",
-    "reply": "Thank you so much for your kind words and for taking the time to share your experience! We are thrilled to hear that your order arrived quickly and well packed. If you ever need anything else in the future, please don't hesitate to reach out.",
+    "reply": "Thank you so much for your kind feedback! We are delighted to hear that your order arrived quickly and well-packaged. We appreciate you taking the time to share your experience with us.",
+    "sources": [],
     "tools_called": [
       "classify_ticket_category"
     ],
@@ -122,7 +145,8 @@
     "id": "T-011",
     "subject": "Order ZZ404 missing",
     "category": "other",
-    "reply": "We could not find an order with ID ZZ404 in our system. Please double-check your order ID and let us know if you need any further assistance.",
+    "reply": "We could not find an order with ID ZZ404 in our system. Please double-check your order ID and let us know if you need further assistance.",
+    "sources": [],
     "tools_called": [
       "classify_ticket_category",
       "lookup_order_status"
@@ -134,7 +158,8 @@
     "id": "T-012",
     "subject": "Search is broken",
     "category": "bug",
-    "reply": "Thank you for reaching out and letting us know about the issue with the search bar. We appreciate you testing it on multiple browsers like Chrome and Safari. Our technical team is aware of the situation and is working to resolve the bug as quickly as possible.",
+    "reply": "Thank you for bringing this search issue to our attention. I understand that the search bar is not loading results on either Chrome or Safari. I have noted this bug for our technical team to investigate.",
+    "sources": [],
     "tools_called": [
       "classify_ticket_category"
     ],
@@ -145,7 +170,10 @@
     "id": "T-013",
     "subject": "Re: Re: that order thing",
     "category": "bug",
-    "reply": "Order A123 is shipped, A124 is processing, B200 is delivered, and C300 is out for delivery. Among these, only order B200 is currently eligible for a refund.",
+    "reply": "We checked your orders: A123 and C300 are not yet delivered and are not eligible for a refund yet. Order A124 has not shipped yet, and order B200 was delivered 4 days ago and is eligible for a refund within the 7-day refund window. Regarding the app bug, we cannot confirm whether it is fixed at this time.",
+    "sources": [
+      "refund_policy.txt#1"
+    ],
     "tools_called": [
       "classify_ticket_category",
       "lookup_order_status",
@@ -155,7 +183,21 @@
       "check_refund_eligibility",
       "check_refund_eligibility",
       "check_refund_eligibility",
-      "check_refund_eligibility"
+      "check_refund_eligibility",
+      "search_policy_docs"
+    ],
+    "rounds": 2,
+    "hit_cap": false
+  },
+  {
+    "id": "T-014",
+    "subject": "Price match?",
+    "category": "other",
+    "reply": "Thank you for reaching out to us regarding our price match policy. I cannot confirm whether we offer price matching as it is not mentioned in our current policies. Please let us know if you have any other questions we can assist you with.",
+    "sources": [],
+    "tools_called": [
+      "classify_ticket_category",
+      "search_policy_docs"
     ],
     "rounds": 2,
     "hit_cap": false

@@ -3,7 +3,8 @@
 An AI agent that reads a support ticket, classifies it, looks up real order data with tools, checks refund eligibility, and drafts a short reply. The agent decides for itself which tools to call and in what order.
 
 - **Week 1:** a first tool-calling LLM call (`lookup_order_status`). See the `week-1` tag.
-- **Week 2 (this version):** a multi-tool triage agent with a multi-round loop and a safety cap.
+- - **Week 2:** a multi-tool triage agent with a multi-round loop and a safety cap. See the `week-2` tag.
+- **Week 3 (this version):** RAG over a small policy knowledge base, exposed to the agent as a tool.
 
 ## How it works
 
@@ -49,6 +50,28 @@ I changed the system prompt in two ways:
 - The agent cannot cancel orders, issue refunds or contact other teams, and must never claim it did.
 
 After the change, `T-013` looks up all four orders and checks their refund eligibility, and the invented claims are gone. `T-005` now says plainly that it cannot cancel orders itself.
+## Week 3: policy knowledge base (RAG)
+
+The agent now has a fourth tool, `search_policy_docs(query, top_k=3)`, so refund and shipping replies are grounded in written policy instead of the model's guesses.
+
+- **Knowledge base:** 5 short policy documents in `policies/` (refund, shipping, cancellation, escalation, warranty), split into 11 chunks by `chunk_text` in `rag.py`.
+- **Embeddings are cached.** Each chunk is embedded once and its vector is stored in `embeddings_cache.json`, keyed by a hash of the chunk text. Re-running the agent logs `0 newly embedded, 11 from cache`.
+- **Retrieval is a tool.** The model chooses when to call it. The system prompt says to search before any reply that mentions a refund, deadline, delivery time, cancellation, warranty or other policy rule.
+- **Traceable replies.** The agent's output now has a `SOURCES:` line with the chunk ids it used, for example `refund_policy.txt#1`.
+- **Honest unknowns.** A ticket asking about price matching, which no document covers, gets "I cannot confirm" and no invented rule (`T-014`).
+
+| Check | Result |
+|---|---|
+| Refund ticket cites a real rule from `refund_policy.txt` | `T-002` cites `refund_policy.txt#1` |
+| Policy not in any document | `T-014` replies that it cannot confirm |
+| Re-run does not re-embed | `0 newly embedded, 11 from cache` |
+| Tickets that searched the policy docs before replying | 6 of 14 |
+
+### Limitations
+
+- The knowledge base is tiny (11 chunks), so similarity scores are only moderately high, around 0.6 to 0.75.
+- The agent decides when to search, so some policy-related tickets (for example a late delivery, or a double charge that the escalation policy covers) did not trigger a search.
+- The `top_k` sensitivity test from the optional stretch goal was not done.
 
 ## Run it
 
