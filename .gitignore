@@ -222,3 +222,4 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 embeddings_cache.json
+triage_log.jsonl

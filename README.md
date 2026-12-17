@@ -93,3 +93,37 @@ MAX_ROUNDS=1 python agent.py T-013   # shows the safety cap stopping the loop
 | `tools.py` | The three tools and the fake order data |
 | `tickets.json` | 13 sample support tickets |
 | `run_batch.py` | Runs the agent on every ticket and
+## Week 4: API, evals and guardrails
+
+### Run the API
+```bash
+source .venv/bin/activate
+uvicorn api:app --port 8000
+curl -X POST http://localhost:8000/triage -H "Content-Type: application/json" \
+  -d '{"subject": "Refund please", "body": "Order A123 arrived broken, I want a refund", "order_id": "A123"}'
+```
+Invalid input returns a clean 422. Agent failures return a 502 JSON error.
+
+### Evaluation suite
+`python evaluate.py` runs 14 labelled tickets (`eval_tickets.json`). A ticket passes only if the category is correct and the expected policy file is cited, where one is expected.
+
+| Run | Overall | Category | Policy citation |
+|---|---|---|---|
+| Before fix | 12/14 (86%) | 14/14 | 5/7 |
+| After fix | 14/14 (100%) | 14/14 | 7/7 |
+
+**Failure found and fixed:** E-03 (late package) and E-06 (double charge) had no order ID. The agent asked for one and skipped the policy lookup. I added two system-prompt rules (search the shipping policy for late packages, search the escalation policy for double charges, damage and legal threats) and re-ran the eval.
+
+### Guardrail
+`guardrail.py` wraps the agent and escalates to a human instead of guessing when:
+- the agent hit the tool-round cap,
+- the category is unclear,
+- the ticket is policy-related but no policy lookup happened,
+- the policy docs do not cover the question (for example T-014, price matching).
+
+Every request is logged (ticket id, category, tools called, escalation, timestamp) to `triage_log.jsonl`, which is git-ignored.
+
+### Limitations
+- The eval set is small (14 tickets). I wrote the two prompt rules after seeing the failures, so 100% shows the fix works, not that the agent is perfect.
+- The guardrail uses simple keyword checks, not a confidence score.
+- Free-tier Gemini quota limits how fast the eval can run.

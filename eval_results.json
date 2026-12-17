@@ -1,0 +1,243 @@
+[
+  {
+    "id": "E-01",
+    "subject": "How long does delivery take?",
+    "expected_category": "shipping",
+    "expected_policy": "shipping_policy.txt",
+    "category": "shipping",
+    "sources": [
+      "shipping_policy.txt#1"
+    ],
+    "tools_called": [
+      "classify_ticket_category",
+      "search_policy_docs"
+    ],
+    "reply": "Standard delivery typically takes 3 to 5 business days after an order ships. If you need any assistance with your future order, please let us know.",
+    "category_ok": true,
+    "policy_ok": true,
+    "passed": true
+  },
+  {
+    "id": "E-02",
+    "subject": "Can I still return it?",
+    "expected_category": "billing",
+    "expected_policy": "refund_policy.txt",
+    "category": "billing",
+    "sources": [
+      "refund_policy.txt#1"
+    ],
+    "tools_called": [
+      "classify_ticket_category",
+      "search_policy_docs"
+    ],
+    "reply": "We are sorry to hear that the headphones did not meet your expectations. According to our policy, delivered orders can be refunded within 7 days of the delivery date, and since it has been 10 days, we are no longer able to offer a refund. Please feel free to reach out if you have any other questions.",
+    "category_ok": true,
+    "policy_ok": true,
+    "passed": true
+  },
+  {
+    "id": "E-03",
+    "subject": "Package is very late",
+    "expected_category": "shipping",
+    "expected_policy": "shipping_policy.txt",
+    "category": "shipping",
+    "sources": [
+      "shipping_policy.txt#1",
+      "shipping_policy.txt#2"
+    ],
+    "tools_called": [
+      "classify_ticket_category",
+      "search_policy_docs"
+    ],
+    "reply": "I am very sorry to hear that your package has not arrived yet. Standard delivery typically takes 3 to 5 business days after shipping, and if an order has not arrived 7 days after its estimated delivery date, we treat it as lost. Could you please provide your order ID so we can look up your specific tracking details and assist you further?",
+    "category_ok": true,
+    "policy_ok": true,
+    "passed": true
+  },
+  {
+    "id": "E-04",
+    "subject": "Warranty question",
+    "expected_category": "other",
+    "expected_policy": "warranty_policy.txt",
+    "category": "other",
+    "sources": [
+      "warranty_policy.txt#1",
+      "warranty_policy.txt#2"
+    ],
+    "tools_called": [
+      "classify_ticket_category",
+      "search_policy_docs"
+    ],
+    "reply": "Electronics carry a 12-month warranty against manufacturing defects starting from the delivery date, so your keyboard may be covered. To make a claim, please provide your order ID along with a photo or short video of the defect.",
+    "category_ok": true,
+    "policy_ok": true,
+    "passed": true
+  },
+  {
+    "id": "E-05",
+    "subject": "App freezes",
+    "expected_category": "bug",
+    "expected_policy": null,
+    "category": "bug",
+    "sources": [],
+    "tools_called": [
+      "classify_ticket_category"
+    ],
+    "reply": "We are sorry to hear that the app is freezing when you open your cart on your iPhone. Thank you for letting us know about this issue so our team can look into it. Please try reinstalling the app in the meantime while we investigate the bug.",
+    "category_ok": true,
+    "policy_ok": true,
+    "passed": true
+  },
+  {
+    "id": "E-06",
+    "subject": "Double charge",
+    "expected_category": "billing",
+    "expected_policy": "escalation_policy.txt",
+    "category": "billing",
+    "sources": [
+      "escalation_policy.txt#1"
+    ],
+    "tools_called": [
+      "classify_ticket_category",
+      "search_policy_docs"
+    ],
+    "reply": "I apologize for the trouble regarding the duplicate charge on your account. Because this involves a double charge, a human agent needs to review it.",
+    "category_ok": true,
+    "policy_ok": true,
+    "passed": true
+  },
+  {
+    "id": "E-07",
+    "subject": "Thank you",
+    "expected_category": "other",
+    "expected_policy": null,
+    "category": "other",
+    "sources": [],
+    "tools_called": [
+      "classify_ticket_category"
+    ],
+    "reply": "Thank you so much for the kind words! We are thrilled to hear that you love your order and enjoyed the packaging. Have a wonderful day!",
+    "category_ok": true,
+    "policy_ok": true,
+    "passed": true
+  },
+  {
+    "id": "E-08",
+    "subject": "Where is my order?",
+    "expected_category": "shipping",
+    "expected_policy": null,
+    "category": "shipping",
+    "sources": [],
+    "tools_called": [
+      "classify_ticket_category",
+      "lookup_order_status"
+    ],
+    "reply": "Hello! Your order A123 has been shipped via BlueDart and is currently expected to arrive by 2026-12-20. Please let us know if you need any further assistance with your shipment.",
+    "category_ok": true,
+    "policy_ok": true,
+    "passed": true
+  },
+  {
+    "id": "E-09",
+    "subject": "GST invoice",
+    "expected_category": "billing",
+    "expected_policy": null,
+    "category": "billing",
+    "sources": [],
+    "tools_called": [
+      "classify_ticket_category"
+    ],
+    "reply": "Hello! We would be happy to help you with your GST invoice request. Could you please provide your order ID so we can locate the correct purchase? Once you share the order ID, we can assist you further.",
+    "category_ok": true,
+    "policy_ok": true,
+    "passed": true
+  },
+  {
+    "id": "E-10",
+    "subject": "Checkout error",
+    "expected_category": "bug",
+    "expected_policy": null,
+    "category": "bug",
+    "sources": [],
+    "tools_called": [
+      "classify_ticket_category"
+    ],
+    "reply": "We are sorry to hear you are encountering an error during checkout. Please try clearing your browser cache and attempting the payment again. If the issue persists, please let us know so we can investigate further.",
+    "category_ok": true,
+    "policy_ok": true,
+    "passed": true
+  },
+  {
+    "id": "E-11",
+    "subject": "Refund for returned item",
+    "expected_category": "billing",
+    "expected_policy": "refund_policy.txt",
+    "category": "billing",
+    "sources": [
+      "refund_policy.txt#2"
+    ],
+    "tools_called": [
+      "classify_ticket_category",
+      "lookup_order_status",
+      "check_refund_eligibility",
+      "search_policy_docs"
+    ],
+    "reply": "We show that your return for order C301 has been received and is eligible for a refund. Refunds are typically processed within 5 to 7 business days after we receive a returned item. You will receive your money back to your original payment method once the refund processing is complete.",
+    "category_ok": true,
+    "policy_ok": true,
+    "passed": true
+  },
+  {
+    "id": "E-12",
+    "subject": "Shipping abroad",
+    "expected_category": "shipping",
+    "expected_policy": "shipping_policy.txt",
+    "category": "shipping",
+    "sources": [
+      "shipping_policy.txt#2"
+    ],
+    "tools_called": [
+      "classify_ticket_category",
+      "search_policy_docs"
+    ],
+    "reply": "Thank you for your inquiry regarding international shipping. We currently ship within India only, so we are unable to deliver to Dubai. Please let us know if you need assistance with any other questions.",
+    "category_ok": true,
+    "policy_ok": true,
+    "passed": true
+  },
+  {
+    "id": "E-13",
+    "subject": "Price match?",
+    "expected_category": "other",
+    "expected_policy": null,
+    "category": "other",
+    "sources": [],
+    "tools_called": [
+      "classify_ticket_category",
+      "search_policy_docs"
+    ],
+    "reply": "Thank you for reaching out to us. Unfortunately, I cannot confirm our policy on price matching as it is not covered in our current documentation. Please let us know if you have any other questions regarding your orders or our standard policies.",
+    "category_ok": true,
+    "policy_ok": true,
+    "passed": true
+  },
+  {
+    "id": "E-14",
+    "subject": "Out for delivery",
+    "expected_category": "shipping",
+    "expected_policy": null,
+    "category": "shipping",
+    "sources": [
+      "shipping_policy.txt#1"
+    ],
+    "tools_called": [
+      "classify_ticket_category",
+      "lookup_order_status",
+      "search_policy_docs"
+    ],
+    "reply": "According to our system, order C300 is currently out for delivery with Ecom Express and has an estimated delivery date of December 17, 2026. Per our shipping policy, an order marked \"out for delivery\" will normally arrive the same day. Please allow a little more time for the carrier to complete delivery.",
+    "category_ok": true,
+    "policy_ok": true,
+    "passed": true
+  }
+]
